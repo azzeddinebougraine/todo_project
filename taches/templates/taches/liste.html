@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mes tâches</title>
+    <link rel="stylesheet" href="{% static 'taches/style.css' %}">
+</head>
+<body>
+    <main class="carte">
+        <header class="entete">
+            <h1>Mes tâches</h1>
+            <p class="compteur">{{ restantes }} en cours sur {{ total }}</p>
+        </header>
+
+        <form method="post" class="ajout">
+            {% csrf_token %}
+            <input type="text" name="titre" maxlength="200" placeholder="Ajouter une tâche" aria-label="Nouvelle tâche" required autofocus>
+            <button type="submit" class="btn btn-primaire">Ajouter</button>
+        </form>
+
+        <nav class="filtres" aria-label="Filtres">
+            {% for cle, libelle in filtres.items %}
+            <a href="?filtre={{ cle }}" class="filtre{% if cle == filtre %} actif{% endif %}">{{ libelle }}</a>
+            {% endfor %}
+        </nav>
+
+        <ul class="liste">
+            {% for tache in taches %}
+            <li class="tache{% if tache.terminee %} faite{% endif %}">
+                <form method="post" action="{% url 'basculer_tache' tache.pk %}">
+                    {% csrf_token %}
+                    <button class="coche" aria-label="{% if tache.terminee %}Rouvrir{% else %}Terminer{% endif %}"></button>
+                </form>
+                <span class="titre">{{ tache.titre }}</span>
+                <form method="post" action="{% url 'supprimer_tache' tache.pk %}">
+                    {% csrf_token %}
+                    <button class="btn btn-danger">Supprimer</button>
+                </form>
+            </li>
+            {% empty %}
+            <li class="vide">Aucune tâche pour le moment.</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>

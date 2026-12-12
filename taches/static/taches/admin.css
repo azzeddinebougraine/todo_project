@@ -1,0 +1,187 @@
+html[data-theme="light"],
+:root {
+    --primary: #4f46e5;
+    --secondary: #4f46e5;
+    --accent: #ffffff;
+    --primary-fg: #ffffff;
+
+    --body-fg: #0f172a;
+    --body-bg: #ffffff;
+    --body-quiet-color: #64748b;
+    --body-medium-color: #334155;
+    --body-loud-color: #020617;
+
+    --header-color: #e0e7ff;
+    --header-branding-color: #ffffff;
+    --header-bg: #4f46e5;
+    --header-link-color: #ffffff;
+
+    --breadcrumbs-fg: #c7d2fe;
+    --breadcrumbs-link-fg: #ffffff;
+    --breadcrumbs-bg: #4338ca;
+
+    --link-fg: #4f46e5;
+    --link-hover-color: #3730a3;
+    --link-selected-fg: #4f46e5;
+
+    --hairline-color: #e2e8f0;
+    --border-color: #cbd5e1;
+
+    --darkened-bg: #f8fafc;
+    --selected-bg: #eef2ff;
+    --selected-row: #eef2ff;
+
+    --button-bg: #4f46e5;
+    --button-hover-bg: #4338ca;
+    --default-button-bg: #4338ca;
+    --default-button-hover-bg: #3730a3;
+    --object-tools-bg: #64748b;
+    --object-tools-hover-bg: #334155;
+
+    --font-family-primary: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html[data-theme="dark"] {
+    --primary: #6366f1;
+    --secondary: #6366f1;
+    --accent: #ffffff;
+    --body-fg: #e2e8f0;
+    --body-bg: #0b1120;
+    --body-quiet-color: #94a3b8;
+    --body-medium-color: #cbd5e1;
+    --body-loud-color: #ffffff;
+    --header-bg: #111a2e;
+    --header-color: #94a3b8;
+    --breadcrumbs-bg: #0f172a;
+    --breadcrumbs-fg: #94a3b8;
+    --link-fg: #818cf8;
+    --link-hover-color: #a5b4fc;
+    --hairline-color: #1e293b;
+    --border-color: #334155;
+    --darkened-bg: #111a2e;
+    --selected-bg: #1e293b;
+    --selected-row: #1e293b;
+    --button-bg: #6366f1;
+    --button-hover-bg: #4f46e5;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --primary: #6366f1;
+        --secondary: #6366f1;
+        --accent: #ffffff;
+        --body-fg: #e2e8f0;
+        --body-bg: #0b1120;
+        --body-quiet-color: #94a3b8;
+        --body-medium-color: #cbd5e1;
+        --body-loud-color: #ffffff;
+        --header-bg: #111a2e;
+        --header-color: #94a3b8;
+        --breadcrumbs-bg: #0f172a;
+        --breadcrumbs-fg: #94a3b8;
+        --link-fg: #818cf8;
+        --link-hover-color: #a5b4fc;
+        --hairline-color: #1e293b;
+        --border-color: #334155;
+        --darkened-bg: #111a2e;
+        --selected-bg: #1e293b;
+        --selected-row: #1e293b;
+        --button-bg: #6366f1;
+        --button-hover-bg: #4f46e5;
+    }
+}
+
+#header {
+    padding: 14px 32px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+#branding h1,
+#site-name a:link,
+#site-name a:visited {
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-transform: none;
+}
+
+#user-tools {
+    font-size: .8125rem;
+}
+
+.module,
+#changelist,
+.login #container {
+    border-radius: .75rem;
+}
+
+.module {
+    overflow: hidden;
+    border: 1px solid var(--hairline-color);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .05);
+}
+
+.module caption,
+.module h2,
+.inline-group h2 {
+    background: var(--primary);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+}
+
+.login #container {
+    overflow: hidden;
+    border: 1px solid var(--hairline-color);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, .12);
+}
+
+.login #header {
+    justify-content: center;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+select,
+textarea {
+    border-radius: .5rem;
+    padding: .5rem .7rem;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    outline: 2px solid var(--primary);
+    outline-offset: 0;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    border-radius: .5rem;
+    font-weight: 600;
+    padding: .6rem 1.1rem;
+}
+
+.object-tools a:link,
+.object-tools a:visited {
+    border-radius: 999px;
+}
+
+#changelist-filter {
+    border-radius: .75rem;
+    overflow: hidden;
+}
+
+#result_list thead th {
+    font-size: .75rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
